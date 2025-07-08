@@ -231,20 +231,39 @@ console.log('cartData:', cartData);
           
           return (
           <div key={item.id} className="mb-4 pb-4 border-b border-gray-200 last:border-b-0 flex items-start">
-            <div className="mr-4 w-20 h-20 relative flex-shrink-0">
-              <Image
-                src={item.variant.images[0].url}
-                alt={item.name['en-US'] || item.name['en-GB'] || item.name['en-AU']}
-                layout="fill"
-                objectFit="cover"
-                className="rounded-md"
-              />
-            </div>
-            <div className="flex-grow">
-            <h3 className="font-medium">{item.name['en-US'] || item.name['en-GB'] || item.name['en-AU']}</h3>
-            <p className="text-sm font-semibold text-gray-400 ">Retail Unit Price: {formatCurrency(item.price.value.centAmount, item.price.value.currencyCode)}</p>
-<p className="text-base font-semibold text-indigo-600">Discounted Price {formatCurrency(item.totalPrice.centAmount, item.totalPrice.currencyCode)}</p>
-
+         <div className="mr-4 w-20 h-20 relative flex-shrink-0">
+  {item.variant.images && item.variant.images.length > 0 && item.variant.images[0].url ? (
+    <Image
+      src={item.variant.images[0].url}
+      alt={item.name['en-US'] || item.name['en-GB'] || item.name['en-AU']}
+      layout="fill"
+      objectFit="cover"
+      className="rounded-md"
+    />
+  ) : (
+    <div className="w-full h-full bg-gray-200 rounded-md flex items-center justify-center">
+      <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+    </div>
+  )}
+</div>
+           
+<div className="flex-grow">
+  <h3 className="font-medium">{item.name['en-US'] || item.name['en-GB'] || item.name['en-AU']}</h3>
+  <p className="text-sm font-semibold text-gray-400 ">Retail Unit Price: {formatCurrency(item.price.value.centAmount, item.price.value.currencyCode)}</p>
+  {(() => {
+    const retailUnitPrice = item.price.value.centAmount;
+    const totalItemPrice = item.totalPrice.centAmount;
+    const unitDiscountedPrice = totalItemPrice / item.quantity;
+    const hasDiscount = retailUnitPrice !== unitDiscountedPrice;
+    
+    return (
+      <p className="text-base font-semibold text-indigo-600">
+        {hasDiscount ? 'Discounted Price' : 'Regular Price'} {formatCurrency(unitDiscountedPrice, item.price.value.currencyCode)}
+      </p>
+    );
+  })()}
         {/* NEW: Quantity Controls */}
         <div className="flex items-center mt-3 space-x-3">
           <span className="text-sm text-gray-600 font-medium">Quantity:</span>
@@ -371,7 +390,7 @@ console.log('cartData:', cartData);
                   <p className="text-sm font-medium text-indigo-700 mb-1">Product Discount:</p>
                   <div className="text-xs space-y-1">
                     <p className="text-gray-600">
-                      {item.price.discounted.discount.obj.name.en || discount.discount.obj.name["en-US"] || discount.discount.obj.name["en-AU"]   || 'Product Discount'}:
+                      {item.price.discounted.discount.obj.name.en || item.price.discounted.discount.obj.name["en-US"] || item.price.discounted.discount.obj.name["en-AU"]   || 'Product Discount'}:
                     </p>
                     <p className="ml-2">
                       <span className="text-gray-500">Per unit:</span> <span className="text-indigo-600 font-bold">
