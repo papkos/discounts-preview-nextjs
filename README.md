@@ -95,26 +95,12 @@ cd commercetools-discount-calculator
 npm install
 
 # Configure commercetools credentials
-cp .env.example .env
+cp .env.template .env
 # Edit .env with your commercetools project credentials
 
 # Start development server
 npm run dev
 ```
-
-## Configuration
-
-```javascript
-// Configure commercetools connection
-const commercetoolsConfig = {
-  projectKey: 'your-project-key',
-  clientId: 'your-client-id',
-  clientSecret: 'your-client-secret',
-  apiUrl: 'https://api.{region}.commercetools.com',
-  authUrl: 'https://auth.{region}.commercetools.com'
-};
-```
-
 
 ## License
 
