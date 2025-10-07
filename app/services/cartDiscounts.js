@@ -29,10 +29,21 @@ class CartDiscounts {
       }
 
 
-    // Filter promotions to include those with English names in either 'en' or 'en-US' format
-    const enPromotions = response.body.results.filter(promo => 
-      (promo.name && (promo.name.en || promo.name["en-US"]))
-    );
+      // Filter promotions to include those with English names in either 'en' or 'en-US' format
+      const enPromotions = response.body.results
+          .filter(promo =>
+            (promo.name && (promo.name.en || promo.name["en-US"]))
+          )
+          .sort((a, b) => {
+              if (a.isActive && !b.isActive) {
+                  return -1;
+              } else if (!a.isActive && b.isActive) {
+                  return 1;
+              }
+
+              return a.sortOrder - b.sortOrder;
+          });
+
       console.log('Filtered promotions:', enPromotions);
 
       return {

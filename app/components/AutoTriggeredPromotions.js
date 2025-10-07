@@ -61,20 +61,20 @@ export default function AutoTriggeredPromotions() {
                     Inactive
                   </span>
                 )}
-                <span className={`px-2 py-1 text-xs font-semibold rounded-full flex items-center ${
-                  promo.stackingMode === "Stacking" 
-                    ? 'text-green-800 bg-green-100' 
-                    : 'text-gray-800 bg-gray-200'
-                }`}>
-                  <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                    {promo.stackingMode === "Stacking" ? (
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clipRule="evenodd" />
-                    ) : (
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
-                    )}
-                  </svg>
-                  Stackable
-                </span>
+                  {promo.stackingMode === "Stacking"
+                  ? <span className={`px-2 py-1 text-xs font-semibold rounded-full flex items-center text-green-800 bg-green-100`}>
+                          <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clipRule="evenodd" />
+                          </svg>
+                              Stacking
+                      </span>
+                  : <span className={`px-2 py-1 text-xs font-semibold rounded-full flex items-center text-gray-800 bg-gray-200`}>
+                          <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
+                          </svg>
+                          Stopping ------------------------
+                      </span>
+                  }
               </div>
             </div>
           ))
