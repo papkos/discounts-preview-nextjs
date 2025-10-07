@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { cartDiscounts } from '../services/cartDiscounts';
 import { cartAnalysisService } from '../services/cartAnalysisService';
 
 export default function AutoTriggeredPromotions() {
